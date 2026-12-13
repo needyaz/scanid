@@ -5,22 +5,22 @@
 ## Xcode exists, as flutter only offers the ios build on macOS)
 LANES ?= build-android $(if $(filter Darwin,$(shell uname -s)),build-ios)
 build:
-	@for l in $(LANES); do $(MAKE) --no-print-directory $$l || exit 1; done
+	@for l in $(LANES); do $(MAKE) --no-print-directory $$l || { echo "FAIL: $$l"; exit 1; }; done
 
 ## flutter analyze
 analyze:
-	flutter pub get
-	flutter analyze
+	flutter pub get || { echo "FAIL: flutter pub get"; exit 1; }
+	flutter analyze || { echo "FAIL: flutter analyze"; exit 1; }
 
 ## flutter test
 test:
-	flutter pub get
-	flutter test
+	flutter pub get || { echo "FAIL: flutter pub get"; exit 1; }
+	flutter test || { echo "FAIL: flutter test"; exit 1; }
 
 ## The example app's iOS release build, unsigned (macOS)
 build-ios:
-	cd example && flutter pub get && flutter build ios --release --no-codesign
+	cd example && flutter pub get && flutter build ios --release --no-codesign || { echo "FAIL: build-ios"; exit 1; }
 
 ## The example app's Android debug build
 build-android:
-	cd example && flutter pub get && flutter build apk --debug
+	cd example && flutter pub get && flutter build apk --debug || { echo "FAIL: build-android"; exit 1; }
