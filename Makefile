@@ -1,4 +1,4 @@
-# The same checks CI runs (.github/workflows/ci.yml), as make targets.
+# The checks Picard runs, as make targets.
 .PHONY: analyze test build build-ios build-android
 
 ## The example app builds: LANES picks which (default: Android, plus iOS where
